@@ -52,6 +52,8 @@ Le moteur retenu combine plusieurs blocs, chacun avec son poids :
 | Réalisateurs | réalisateurs, pondérés par TF-IDF | 0,4 |
 | Acteurs | les 4 premières têtes d'affiche, pondérées par TF-IDF | 0,7 |
 
+Le poids indique l'importance de chaque bloc dans la comparaison : plus il est élevé, plus deux films qui se ressemblent sur ce bloc seront considérés comme proches. Nous avons réglé ces poids à la main, en testant plusieurs valeurs sur nos huit films tests.
+
 Résultat : `data/films_prepares.csv`, le catalogue prêt pour le moteur.
 
 ### 4. moteur_recommandation_corrigé : version relue
