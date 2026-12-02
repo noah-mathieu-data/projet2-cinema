@@ -1,6 +1,7 @@
 .venv/
 __pycache__/
 data/TMDB_movie_dataset_v11.csv
+<<<<<<< HEAD
 static/musique.mp3
 data/votes_salle9.json
 data/annonce.json
@@ -11,3 +12,7 @@ data/forces.json
 
 data/activite.json
 data/ambiance.json
+=======
+notebooks/cheat sql.ipynb
+notebooks/base_sql_clem.sql
+>>>>>>> a2e4927ba589b52779ee345b38c36acb04218e10
