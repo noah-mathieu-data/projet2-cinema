@@ -1,0 +1,44 @@
+name: Réveil du site
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+jobs:
+  reveil:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Installer le navigateur
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Visiter le site
+        env:
+          URL_SITE: ${{ vars.URL_SITE }}
+        run: |
+          cat > reveil.py << 'FIN'
+          # ouvre le site comme un vrai visiteur et clique sur le bouton s'il dort
+          import os, re
+          from playwright.sync_api import sync_playwright
+          url = os.environ["URL_SITE"]
+          with sync_playwright() as p:
+              navigateur = p.chromium.launch()
+              page = navigateur.new_page()
+              page.goto(url, wait_until="domcontentloaded", timeout=120000)
+              page.wait_for_timeout(8000)
+              bouton = page.get_by_role("button", name=re.compile("back up", re.IGNORECASE))
+              if bouton.count() > 0:
+                  print("Le site dormait, on le reveille")
+                  bouton.first.click()
+                  page.wait_for_timeout(90000)
+              else:
+                  print("Le site est deja reveille")
+                  page.wait_for_timeout(20000)
+              navigateur.close()
+          FIN
+          python reveil.py
