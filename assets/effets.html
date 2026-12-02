@@ -337,16 +337,21 @@ body.cm-neo .goutte { color: #ff2a2a !important; text-shadow: 0 0 8px #ff2a2a !i
 
   // Le bouton n'apparaît que si une des deux musiques existe dans static
   audio.addEventListener('canplay', () => { bouton.style.display = 'block'; }, { once: true });
+  audio.addEventListener('play', () => { bouton.style.display = 'block'; });
   audio.addEventListener('loadedmetadata', () => { bouton.style.display = 'block'; }, { once: true });
   audio.preload = 'auto';
 
   // Safari (Mac, iPhone) ne laisse jouer la musique que si elle a été « débloquée » pendant un clic :
   // au premier clic ou à la première touche, on la lance sans volume puis on la met en pause,
   // et on réveille le moteur audio qui écoute les basses pour la pluie qui danse
+  // Sur téléphone : écran tactile
+  const mobile = parent.matchMedia && parent.matchMedia('(pointer: coarse)').matches;
   let debloque = false;
   function debloquer() {
     if (debloque) return;
     debloque = true;
+    // Sur téléphone, la musique doit démarrer pendant le toucher lui-même, sinon elle est bloquée
+    if (mobile) { if (!coupe) jouer(); return; }
     try { brancherAnalyse(); if (ctxAnalyse && ctxAnalyse.state === 'suspended') ctxAnalyse.resume(); } catch (err) {}
     if (audio.paused && !musiqueLancee) {
       audio.play().then(() => { if (!musiqueLancee) audio.pause(); }).catch(() => {});
@@ -861,7 +866,8 @@ body.cm-neo .goutte { color: #ff2a2a !important; text-shadow: 0 0 8px #ff2a2a !i
   let analyse = null, donneesSon = null, ctxAnalyse = null;
   parent.__cmRythme = 0;
   function brancherAnalyse() {
-    if (analyse) return;
+    // Sur iPhone, brancher la musique sur le moteur audio la rend muette en mode silencieux : on ne le fait pas sur téléphone
+    if (analyse || mobile) return;
     try {
       const ac = new (parent.AudioContext || parent.webkitAudioContext)();
       ctxAnalyse = ac;
