@@ -341,7 +341,7 @@ body.cm-neo .goutte { color: #ff2a2a !important; text-shadow: 0 0 8px #ff2a2a !i
     creditMontre = true;
     const c = doc.createElement('div');
     c.id = 'cm-credit';
-    c.innerHTML = '♪ Musique originale<br><b>composée par Sébastien</b>';
+    c.innerHTML = '♪ Musique originale<br><b>composée par Sébastien Hetsch</b>';
     doc.body.appendChild(c);
     parent.setTimeout(() => c.classList.add('visible'), 50);
     parent.setTimeout(() => { c.classList.remove('visible'); parent.setTimeout(() => c.remove(), 900); }, 6000);
@@ -1321,7 +1321,7 @@ body.cm-neo .goutte { color: #ff2a2a !important; text-shadow: 0 0 8px #ff2a2a !i
   menuReglages.appendChild(boutonReel); menuReglages.appendChild(boutonSons); menuReglages.appendChild(bouton);
   // On crédite Sébastien, qui a composé la musique du site
   const credit = doc.createElement('small'); credit.className = 'credit';
-  credit.textContent = '♪ MUSIQUE ORIGINALE COMPOSÉE PAR SÉBASTIEN';
+  credit.textContent = '♪ MUSIQUE ORIGINALE COMPOSÉE PAR SÉBASTIEN HETSCH';
   menuReglages.appendChild(credit);
   const aide = doc.createElement('small'); aide.textContent = 'TES CHOIX SONT GARDÉS POUR TA PROCHAINE VISITE'; menuReglages.appendChild(aide);
   doc.body.appendChild(menuReglages);
