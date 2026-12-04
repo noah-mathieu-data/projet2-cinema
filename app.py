@@ -51,6 +51,13 @@ def charger_films(chemin, chemin_tmdb):
     tmdb = pd.read_csv(chemin_tmdb)
     tmdb = tmdb.drop(columns=[c for c in tmdb.columns if c in films.columns and c != "tconst"])
     films = films.merge(tmdb, on="tconst", how="left")
+
+    # Résumés en français récupérés sur TMDB : on les prend quand ils existent
+    # Sinon on garde le résumé anglais
+    if Path("data/films_tmdb_fr.csv").exists():
+        fr = pd.read_csv("data/films_tmdb_fr.csv")
+        films = films.merge(fr, on="tconst", how="left")
+        films["overview"] = films["overview_fr"].fillna(films["overview"])
     films = films.sort_values("numVotes", ascending=False)
 
     # Le libellé de la recherche contient les deux titres : on peut taper l'un ou l'autre

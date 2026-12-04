@@ -73,6 +73,9 @@ html, body { margin: 0; height: 100%; background: transparent; overflow: hidden;
 
 .resume-titre { margin-top: 24px; font-size: 17px; letter-spacing: 0.3em; color: #7CFC9A; border-top: 1px dashed rgba(0, 255, 65, 0.3); padding-top: 12px; }
 .resume { margin-top: 8px; font-size: 22px; line-height: 1.25; color: #C8FFD4; min-height: 3.75em; }
+/* Résumé long : texte un peu plus petit et barre de défilement verte */
+.resume { flex-shrink: 0; max-height: 6.25em; overflow-y: auto; padding-right: 8px; scrollbar-width: thin; scrollbar-color: #00FF41 rgba(0, 255, 65, 0.1); }
+.resume.long { font-size: 19px; max-height: 7.5em; }
 .curseur { display: inline-block; width: 0.55em; height: 1em; background: #00FF41; vertical-align: -0.12em; margin-left: 2px; box-shadow: 0 0 8px #00FF41; animation: clignote 0.8s steps(1) infinite; }
 .seances { margin-top: auto; padding-top: 12px; border-top: 1px dashed rgba(0, 255, 65, 0.3); }
 .seances-titre { font-size: 17px; letter-spacing: 0.3em; color: #7CFC9A; margin-bottom: 8px; }
@@ -221,9 +224,14 @@ requestAnimationFrame(compte);
 // Résumé tapé comme sur un terminal
 const texte = FILM.resume || 'Aucune archive disponible pour ce dossier.';
 let n = 0;
+const boite = $('resume').parentElement;
+if (texte.length > 200) boite.classList.add('long');
+// Plus le résumé est long, plus on tape vite
+const vitesse = texte.length > 500 ? 4 : 2;
 setTimeout(function taper() {
-  n += 2;
+  n += vitesse;
   $('resume').textContent = texte.slice(0, n);
+  boite.scrollTop = boite.scrollHeight;
   if (n < texte.length) setTimeout(taper, 14);
 }, 1500);
 

@@ -56,9 +56,8 @@ def intro_hacker():
 def fiche_film(film, statut="hors", salle=None, jours=None, transition=False):
     html = (DOSSIER / "fiche.html").read_text(encoding="utf-8")
 
+    # On garde le résumé en entier : la fiche le fait défiler s'il est long
     resume = film["overview"] if isinstance(film["overview"], str) else ""
-    if len(resume) > 230:
-        resume = resume[:230].rsplit(" ", 1)[0] + "…"
 
     donnees = {
         "tconst": film["tconst"],
@@ -79,7 +78,9 @@ def fiche_film(film, statut="hors", salle=None, jours=None, transition=False):
         "jours": jours or [],
         "transition": transition,
     }
-    components.html(html.replace("DONNEES_FILM", json.dumps(donnees)), height=680)
+    # Fiche un peu plus haute quand le résumé est long
+    hauteur = 680 if len(resume) <= 200 else 780
+    components.html(html.replace("DONNEES_FILM", json.dumps(donnees)), height=hauteur)
 
 
 def cartes_recommandations(recos, choisir):
