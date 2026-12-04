@@ -80,6 +80,12 @@
 #cm-reglages button.off b { border-color: #ff3b3b; color: #ff3b3b; text-shadow: 0 0 8px #ff3b3b; }
 #cm-reglages button.reel b { min-width: 110px; }
 #cm-reglages button.reel.actif b { border-color: #6fa8ff; color: #9ec9ff; text-shadow: 0 0 8px #3c8cff; }
+#cm-reglages small.credit { color: #00FF41; font-size: 13px; text-shadow: 0 0 6px rgba(0, 255, 65, 0.6); }
+#cm-credit { position: fixed; left: 24px; bottom: 24px; z-index: 999995; padding: 12px 18px; background: rgba(0, 8, 2, 0.92); border: 1px solid #00FF41;
+  font-family: 'Matrix Sans Video', monospace; font-size: 15px; letter-spacing: 0.15em; color: #9fdcaf; line-height: 1.6;
+  box-shadow: 0 0 18px rgba(0, 255, 65, 0.3); opacity: 0; transform: translateY(10px); transition: opacity 0.8s, transform 0.8s; pointer-events: none; }
+#cm-credit b { font-weight: 400; color: #00FF41; font-size: 18px; text-shadow: 0 0 8px #00FF41; }
+#cm-credit.visible { opacity: 1; transform: none; }
 #cm-reglages small { display: block; margin: 8px 18px 2px; color: #4f8a5c; font-size: 12px; letter-spacing: 0.15em; }
 @media (max-width: 1400px) { #cm-logo .nom { font-size: 23px; letter-spacing: 0.22em; } }
 @media (max-width: 1000px) { #cm-devise { display: none; } #cm-logo { top: 0; height: 64px; } }
@@ -326,7 +332,20 @@ body.cm-neo .goutte { color: #ff2a2a !important; text-shadow: 0 0 8px #ff2a2a !i
     }, 60);
   }
   let musiqueLancee = false;
-  function jouer() { musiqueLancee = true; audio.play().then(() => fondu(0.15)).catch(() => {}); }
+  function jouer() { musiqueLancee = true; audio.play().then(() => { fondu(0.15); montrerCredit(); }).catch(() => {}); }
+
+  // La première fois que la musique démarre, on affiche le nom de son compositeur, comme au cinéma
+  let creditMontre = false;
+  function montrerCredit() {
+    if (creditMontre) return;
+    creditMontre = true;
+    const c = doc.createElement('div');
+    c.id = 'cm-credit';
+    c.innerHTML = '♪ Musique originale<br><b>composée par Sébastien</b>';
+    doc.body.appendChild(c);
+    parent.setTimeout(() => c.classList.add('visible'), 50);
+    parent.setTimeout(() => { c.classList.remove('visible'); parent.setTimeout(() => c.remove(), 900); }, 6000);
+  }
 
   bouton.addEventListener('click', () => {
     coupe = !coupe;
@@ -1300,6 +1319,10 @@ body.cm-neo .goutte { color: #ff2a2a !important; text-shadow: 0 0 8px #ff2a2a !i
   const menuReglages = doc.createElement('div'); menuReglages.id = 'cm-reglages';
   menuReglages.innerHTML = '<h4>&gt; RÉGLAGES</h4>';
   menuReglages.appendChild(boutonReel); menuReglages.appendChild(boutonSons); menuReglages.appendChild(bouton);
+  // On crédite Sébastien, qui a composé la musique du site
+  const credit = doc.createElement('small'); credit.className = 'credit';
+  credit.textContent = '♪ MUSIQUE ORIGINALE COMPOSÉE PAR SÉBASTIEN';
+  menuReglages.appendChild(credit);
   const aide = doc.createElement('small'); aide.textContent = 'TES CHOIX SONT GARDÉS POUR TA PROCHAINE VISITE'; menuReglages.appendChild(aide);
   doc.body.appendChild(menuReglages);
   function fermerPanneaux() { menuReglages.classList.remove('ouvert'); boutonReglages.classList.remove('ouvert'); panneau.classList.remove('ouvert'); panneauAgenda.classList.remove('ouvert'); }
